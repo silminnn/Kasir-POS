@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daftar Produk - Sinar Bahari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#0039b5",
+                        "tertiary-container": "#595c5e",
+                        "on-tertiary-container": "#d2d4d6",
+                        "inverse-surface": "#213145",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary": "#414546",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed": "#191c1e",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001551",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-primary-container": "#cad3ff",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#dce1ff",
+                        "secondary-container": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#1d4ed8",
+                        "outline": "#747686",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b7c4ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary": "#565e74",
+                        "outline-variant": "#c4c5d7",
+                        "primary": "#0037b0",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-tint": "#2151da",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "mono-data": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "display-price": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "mono-data": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-price": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="w-[240px] h-full fixed left-0 top-0 bg-inverse-surface border-r border-outline-variant flex flex-col py-md z-50">
+<div class="px-md mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed">storefront</span>
+</div>
+<div>
+<h2 class="text-headline-md font-headline-md font-bold text-primary-fixed">Sinar Bahari</h2>
+<p class="text-label-md font-label-md text-tertiary-fixed-dim">Admin POS</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs px-sm">
+<!-- Dashboard -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<!-- Kasir -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="text-label-md font-label-md">Kasir</span>
+</a>
+<!-- Riwayat Transaksi -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-md font-label-md">Riwayat Transaksi</span>
+</a>
+<!-- Produk (Active) -->
+<a class="text-primary-fixed border-l-4 border-primary-fixed bg-on-primary-fixed-variant flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-label-md font-label-md">Produk</span>
+</a>
+<!-- Stok -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory">inventory</span>
+<span class="text-label-md font-label-md">Stok</span>
+</a>
+<!-- Pengeluaran -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-label-md font-label-md">Pengeluaran</span>
+</a>
+<!-- Laporan -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="text-label-md font-label-md">Laporan</span>
+</a>
+</nav>
+<div class="px-sm mt-auto flex flex-col gap-xs">
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 ml-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface docked full-width top-0 sticky z-40 border-b border-outline-variant flex justify-between items-center h-[64px] px-lg w-full">
+<div class="flex items-center gap-md">
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">Bakso Ikan Sinar Bahari</h1>
+</div>
+<!-- search_bar on_left logic implied, placing in center for balance in corporate UI if not explicitly structured -->
+<div class="flex-1 max-w-md mx-lg hidden md:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-sm py-xs text-body-sm font-body-sm border border-outline-variant rounded bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none h-9" placeholder="Cari..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm text-primary">
+<button class="p-sm rounded hover:bg-surface-container-low transition-colors focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-sm rounded hover:bg-surface-container-low transition-colors focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container ml-sm overflow-hidden border border-outline-variant">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional studio headshot of a business administrator in a modern, well-lit corporate environment. The person is wearing smart-casual attire. The lighting is soft and flattering, with a clean white background. High resolution, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzNDkPX5nXctuV-kyGZZq3pGz7BjRGhcCAipQAz3aBrpMwnhDYLgS_aEqVBQJL3H-PSU-7gcbU7ydAUosIu3p5iTMl1INUP34rJZGTlK9fsR5ncHxUMn-nFR0h7g-0oFVVOa7sakWP7ibn-LgU-j89S0bPupokXIp2rW8uxa5MwXvMniP37zXYqojJLW3Ke2QsT3bHBuz9IfhDrR4rATDMevaDXXvJ-3YBMrokHfpcZPsTj7IaMjv5"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-container-margin flex-1 flex flex-col">
+<!-- Header Section -->
+<div class="flex justify-between items-center mb-lg">
+<h2 class="text-headline-lg font-headline-lg text-on-background">Daftar Produk</h2>
+<button class="bg-primary text-on-primary px-md py-sm rounded font-label-bold text-label-bold flex items-center gap-xs hover:bg-surface-tint transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Tambah Produk
+                </button>
+</div>
+<!-- Table Container (High Density) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex-1 shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-on-surface-variant text-label-bold font-label-bold uppercase tracking-wider">
+<th class="p-sm font-semibold w-16 text-center">Foto</th>
+<th class="p-sm font-semibold">Nama Produk</th>
+<th class="p-sm font-semibold text-right">Harga Jual</th>
+<th class="p-sm font-semibold text-right">HPP</th>
+<th class="p-sm font-semibold text-right w-24">Stok</th>
+<th class="p-sm font-semibold text-right w-24">Min. Stok</th>
+<th class="p-sm font-semibold text-center w-32">Status</th>
+<th class="p-sm font-semibold text-center w-24">Action</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm text-on-surface divide-y divide-surface-container-highest">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-sm">
+<div class="w-10 h-10 rounded bg-surface-variant overflow-hidden mx-auto border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A highly detailed, professional food photography shot of a single portion of Bakso Jando (Indonesian meatball with beef fat). Placed in a clean white ceramic bowl, garnished lightly with fresh green celery on top. Top-down view, natural bright lighting, minimalist corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwDVpBUkAr-B1MXsWhuLAsQVeGlqyNLROBBv_LzYc9Ou0yoj4Ljc1HRRQLGLylqUqiZn-8QGLfGpwIt_yfVka8OYZydM3GwjOlYhRvC-cAA1RBMDo5qUXpP94lLxKfdQV2-I-fLLUiIrdWbTX1YABmP060wBMEVOiOegbHrxjDM1YjhcVdMOhZGpPWNsxoBLbdchgUfVQgD75E19wxLZmGC1qJdPHfWGSF5eb00L2tPxoVWvIgJvxH"/>
+</div>
+</td>
+<td class="p-sm font-medium">Bakso Jando</td>
+<td class="p-sm text-right font-mono-data">Rp 15.000</td>
+<td class="p-sm text-right font-mono-data text-on-surface-variant">Rp 10.000</td>
+<td class="p-sm text-right font-mono-data">125</td>
+<td class="p-sm text-right font-mono-data text-on-surface-variant">50</td>
+<td class="p-sm text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-secondary-container text-on-secondary-container border border-primary-fixed-dim">
+                                        Aman
+                                    </span>
+</td>
+<td class="p-sm text-center">
+<div class="flex items-center justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-primary hover:bg-primary-container hover:text-on-primary-container focus:outline-none focus:ring-1 focus:ring-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 rounded text-error hover:bg-error-container hover:text-on-error-container focus:outline-none focus:ring-1 focus:ring-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-sm">
+<div class="w-10 h-10 rounded bg-surface-variant overflow-hidden mx-auto border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A highly detailed, professional food photography shot of a single portion of Bakso Mercon (Spicy Indonesian meatball). Placed in a clean white ceramic bowl, cut open slightly to reveal bright red chili sambal inside. Top-down view, natural bright lighting, minimalist corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdAzHUeW2Cmjj1WEmxiSIuK2a7xWj9QYt3o7bGfh9KeiGI6kM35oqZwx7ihyK0f6DMxl_760yFyLw_-mSEAuwrbXTm2p8kr1RIuikxcjt2B-XVTUI1wB0UwHwG4lPJ9AM_TrM15Ub8TZ7wByRilcDbkWHRTN6NIja4ulqdedgw-UKqzK06sTN5pLWntqotMCkU0dQQNQ3hjTupY5Df1uHMvnWBQGPzR4jDXwWk6DzSNgBueYxNvTko"/>
+</div>
+</td>
+<td class="p-sm font-medium">Bakso Mercon</td>
+<td class="p-sm text-right font-mono-data">Rp 18.000</td>
+<td class="p-sm text-right font-mono-data text-on-surface-variant">Rp 12.000</td>
+<td class="p-sm text-right font-mono-data text-error">22</td>
+<td class="p-sm text-right font-mono-data text-on-surface-variant">30</td>
+<td class="p-sm text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-[#fff3cd] text-[#856404] border border-[#ffeeba]">
+                                        Menipis
+                                    </span>
+</td>
+<td class="p-sm text-center">
+<div class="flex items-center justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-primary hover:bg-primary-container hover:text-on-primary-container focus:outline-none focus:ring-1 focus:ring-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 rounded text-error hover:bg-error-container hover:text-on-error-container focus:outline-none focus:ring-1 focus:ring-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-sm">
+<div class="w-10 h-10 rounded bg-surface-variant overflow-hidden mx-auto border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">image</span>
+</div>
+</td>
+<td class="p-sm font-medium">Bakso Urat Sedang</td>
+<td class="p-sm text-right font-mono-data">Rp 12.000</td>
+<td class="p-sm text-right font-mono-data text-on-surface-variant">Rp 8.000</td>
+<td class="p-sm text-right font-mono-data text-error font-bold">0</td>
+<td class="p-sm text-right font-mono-data text-on-surface-variant">40</td>
+<td class="p-sm text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-error-container text-on-error-container border border-[#f5c6cb]">
+                                        Habis
+                                    </span>
+</td>
+<td class="p-sm text-center">
+<div class="flex items-center justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-primary hover:bg-primary-container hover:text-on-primary-container focus:outline-none focus:ring-1 focus:ring-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 rounded text-error hover:bg-error-container hover:text-on-error-container focus:outline-none focus:ring-1 focus:ring-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-sm">
+<div class="w-10 h-10 rounded bg-surface-variant overflow-hidden mx-auto border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">image</span>
+</div>
+</td>
+<td class="p-sm font-medium">Mie Kuning</td>
+<td class="p-sm text-right font-mono-data">Rp 3.000</td>
+<td class="p-sm text-right font-mono-data text-on-surface-variant">Rp 1.500</td>
+<td class="p-sm text-right font-mono-data">80</td>
+<td class="p-sm text-right font-mono-data text-on-surface-variant">20</td>
+<td class="p-sm text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-secondary-container text-on-secondary-container border border-primary-fixed-dim">
+                                        Aman
+                                    </span>
+</td>
+<td class="p-sm text-center">
+<div class="flex items-center justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-primary hover:bg-primary-container hover:text-on-primary-container focus:outline-none focus:ring-1 focus:ring-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 rounded text-error hover:bg-error-container hover:text-on-error-container focus:outline-none focus:ring-1 focus:ring-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer simple -->
+<div class="px-md py-sm border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between text-body-sm text-on-surface-variant">
+<div>Showing 1 to 4 of 4 entries</div>
+<div class="flex gap-xs">
+<button class="px-sm py-1 border border-outline-variant rounded hover:bg-surface-container-low disabled:opacity-50" disabled="">Prev</button>
+<button class="px-sm py-1 border border-outline-variant rounded hover:bg-surface-container-low disabled:opacity-50" disabled="">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

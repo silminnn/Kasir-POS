@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sinar Bahari - Tambah Stok Masuk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#2151da",
+                      "surface-bright": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#cad3ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "on-tertiary-fixed": "#191c1e",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "outline-variant": "#c4c5d7",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#0b1c30",
+                      "on-tertiary-container": "#d2d4d6",
+                      "background": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-fixed": "#131b2e",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#dae2fd",
+                      "inverse-primary": "#b7c4ff",
+                      "primary-container": "#1d4ed8",
+                      "outline": "#747686",
+                      "on-surface-variant": "#434655",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#dce1ff",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#595c5e",
+                      "surface-dim": "#cbdbf5",
+                      "secondary": "#565e74",
+                      "surface-container": "#e5eeff",
+                      "on-secondary-container": "#5c647a",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-background": "#0b1c30",
+                      "tertiary-fixed": "#e0e3e5",
+                      "surface": "#f8f9ff",
+                      "on-primary-fixed": "#001551",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "secondary-fixed": "#dae2fd",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-primary-fixed-variant": "#0039b5",
+                      "primary": "#0037b0",
+                      "tertiary": "#414546"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-margin": "24px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "base": "4px",
+                      "gutter": "16px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-bold": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "mono-data": [
+                              "monospace"
+                      ],
+                      "display-price": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-bold": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "mono-data": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-price": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased">
+<!-- SideNavBar -->
+<nav class="bg-inverse-surface dark:bg-inverse-surface w-[240px] h-full fixed left-0 top-0 border-r border-outline-variant flex flex-col py-md z-50">
+<div class="px-md mb-xl flex flex-col items-center">
+<img alt="Bakso Ikan Sinar Bahari Logo" class="w-16 h-16 rounded-full mb-sm object-cover" data-alt="A clean, modern geometric logo for a food business named 'Bakso Ikan Sinar Bahari' on a dark navy blue background. Professional and minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0kvIT4LEshrKH28FPbdl8lmrgOmuZ4CKplKerbY4iMj5lILej12-eI5qguHAzZtQm920Sm_foEpCg3wBpco0XJb5t_GSkE9jpCX_kjSJ7agHZIV3DsJE-HN6txo1h7nMqJbdxhgoMC_-XK6FNejVkCCSYEQ19jNSPUVCPO9rKZfnCyEozQ2j-x6_6sLGQw9FmehyX_IfpGvQ6Lu8ZVywCcYJjArlerJTWLxjBvs6dvOQjw-3YfqPV"/>
+<h1 class="text-headline-md font-headline-md font-bold text-primary-fixed">Sinar Bahari</h1>
+<p class="text-on-tertiary-container text-label-md font-label-md mt-xs">Admin POS</p>
+</div>
+<ul class="flex flex-col gap-xs flex-grow text-label-md font-label-md">
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+                    Kasir
+                </a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                    Riwayat Transaksi
+                </a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                    Produk
+                </a>
+</li>
+<li>
+<a class="text-primary-fixed border-l-4 border-primary-fixed bg-on-primary-fixed-variant flex items-center gap-sm px-md py-sm active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inventory</span>
+                    Stok
+                </a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                    Pengeluaran
+                </a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+                    Laporan
+                </a>
+</li>
+</ul>
+<div class="mt-auto px-md text-label-md font-label-md border-t border-outline-variant/30 pt-md">
+<ul class="flex flex-col gap-xs">
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                        Settings
+                    </a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                        Logout
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface w-full h-[64px] px-lg border-b border-outline-variant flex justify-between items-center sticky top-0 z-40">
+<div class="flex items-center gap-sm">
+<!-- Search could go here based on "search_bar": "on_left" -->
+<div class="relative flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined absolute left-3" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-md text-body-md font-body-md focus:ring-2 focus:ring-primary focus:outline-none w-64 h-[36px]" placeholder="Cari..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full flex items-center justify-center focus:ring-2 focus:ring-primary focus:outline-none">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full flex items-center justify-center focus:ring-2 focus:ring-primary focus:outline-none">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, professional profile picture of a male staff member in a clean uniform, smiling slightly, set against a neutral light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNbd_074LYsZYgZNTIco5LTOBDuo4JxRJkFmsyy8OoMCVy0eqq2Cg0aQ7Qvk_U61f3DYdbObRZAKyHzn5yJi1zvXbzMhFtjeKP6VC0EKDmB9HHf6QqsEwbE-O7boIQQIB0AT9lcNOh_1wNxEUIag_HsIJPqQKroHV6XKUljRNVaPghslpYhY6bqECkfc_Z5TBp7pd2_seKlzIt6ikoaE2Tf8Fp8Pr3tk-HCj65VBgVGkZB1k8BoFta"/>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-grow p-lg bg-background">
+<!-- Breadcrumb & Header -->
+<div class="mb-lg">
+<nav aria-label="Breadcrumb" class="flex text-body-sm font-body-sm text-on-surface-variant mb-xs">
+<ol class="inline-flex items-center space-x-1 md:space-x-2">
+<li class="inline-flex items-center">
+<a class="hover:text-primary transition-colors flex items-center" href="#">
+                                Stok
+                            </a>
+</li>
+<li>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[16px] mx-1">chevron_right</span>
+<span class="text-on-surface font-medium">Stok Masuk</span>
+</div>
+</li>
+</ol>
+</nav>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Tambah Stok Masuk</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Catat penerimaan barang atau bahan baku baru ke dalam inventaris.</p>
+</div>
+<!-- Form Container (Bento/Card style) -->
+<div class="max-w-3xl bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-lg">
+<form action="#" method="POST">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-md">
+<!-- Product Select -->
+<div class="col-span-1 md:col-span-2">
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="product">Produk / Bahan Baku <span class="text-error">*</span></label>
+<div class="relative">
+<select class="block w-full h-[44px] pl-3 pr-10 py-2 text-body-md font-body-md border border-outline-variant rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-surface-container-lowest text-on-surface appearance-none" id="product" name="product" required="">
+<option disabled="" selected="" value="">Pilih Produk...</option>
+<option value="bakso_ikan_polos">Bakso Ikan Polos (Bks)</option>
+<option value="bakso_ikan_super">Bakso Ikan Super (Bks)</option>
+<option value="tahu_bakso">Tahu Bakso (Pcs)</option>
+<option value="bumbu_kuah">Bumbu Kuah (Bks)</option>
+<option value="kemasan_plastik">Kemasan Plastik (Pack)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Quantity -->
+<div>
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="quantity">Jumlah <span class="text-error">*</span></label>
+<div class="flex items-center">
+<button class="w-11 h-[44px] bg-surface-container-low border border-r-0 border-outline-variant rounded-l-md flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:z-10" onclick="document.getElementById('quantity').stepDown()" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<input class="block w-full h-[44px] text-center text-body-md font-body-md border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-surface-container-lowest text-on-surface font-mono-data" id="quantity" min="1" name="quantity" required="" type="number" value="1"/>
+<button class="w-11 h-[44px] bg-surface-container-low border border-l-0 border-outline-variant rounded-r-md flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:z-10" onclick="document.getElementById('quantity').stepUp()" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Date -->
+<div>
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="date">Tanggal Masuk <span class="text-error">*</span></label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">calendar_today</span>
+</div>
+<input class="block w-full h-[44px] pl-10 pr-3 py-2 text-body-md font-body-md border border-outline-variant rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-surface-container-lowest text-on-surface" id="date" name="date" required="" type="date"/>
+</div>
+</div>
+<!-- Notes -->
+<div class="col-span-1 md:col-span-2">
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="notes">Catatan (Opsional)</label>
+<textarea class="block w-full p-3 text-body-md font-body-md border border-outline-variant rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-surface-container-lowest text-on-surface resize-none" id="notes" name="notes" placeholder="Masukkan keterangan tambahan, nama supplier, atau nomor surat jalan..." rows="3"></textarea>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-end gap-sm pt-md border-t border-outline-variant/50 mt-md">
+<button class="px-md py-2 border border-outline text-on-surface text-label-md font-label-md rounded-md hover:bg-surface-container-low transition-colors focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+                            Batal
+                        </button>
+<button class="px-md py-2 bg-primary-container text-on-primary bg-[#1d4ed8] text-white text-label-md font-label-md rounded-md hover:bg-primary transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary flex items-center gap-xs" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                            Simpan
+                        </button>
+</div>
+</form>
+</div>
+</main>
+</div>
+<script>
+        // Set today's date as default
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const dateInput = document.getElementById('date');
+            if(dateInput) {
+                dateInput.valueAsDate = new Date();
+            }
+        });
+    </script>
+</body></html>

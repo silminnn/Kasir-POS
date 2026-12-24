@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kasir - Sinar Bahari</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#0039b5",
+                      "tertiary-container": "#595c5e",
+                      "on-tertiary-container": "#d2d4d6",
+                      "inverse-surface": "#213145",
+                      "on-secondary": "#ffffff",
+                      "background": "#f8f9ff",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary": "#414546",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-surface-variant": "#434655",
+                      "on-tertiary-fixed": "#191c1e",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#001551",
+                      "surface": "#f8f9ff",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-bright": "#f8f9ff",
+                      "on-surface": "#0b1c30",
+                      "on-primary-container": "#cad3ff",
+                      "on-background": "#0b1c30",
+                      "primary-fixed": "#dce1ff",
+                      "secondary-container": "#dae2fd",
+                      "on-primary": "#ffffff",
+                      "on-secondary-container": "#5c647a",
+                      "surface-container-highest": "#d3e4fe",
+                      "primary-container": "#1d4ed8",
+                      "outline": "#747686",
+                      "surface-dim": "#cbdbf5",
+                      "surface-container-low": "#eff4ff",
+                      "surface-container": "#e5eeff",
+                      "error-container": "#ffdad6",
+                      "inverse-primary": "#b7c4ff",
+                      "on-error": "#ffffff",
+                      "secondary-fixed": "#dae2fd",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "secondary": "#565e74",
+                      "outline-variant": "#c4c5d7",
+                      "primary": "#0037b0",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-tint": "#2151da",
+                      "surface-container-high": "#dce9ff",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#e0e3e5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "gutter": "16px",
+                      "base": "4px",
+                      "container-margin": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "mono-data": ["monospace"],
+                      "body-lg": ["Inter"],
+                      "display-price": ["Inter"],
+                      "label-bold": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-price": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-bold": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="w-[240px] h-full fixed left-0 top-0 border-r border-outline-variant bg-inverse-surface dark:bg-inverse-surface flex flex-col z-50">
+<div class="py-md px-md">
+<h1 class="text-headline-md font-headline-md font-bold text-primary-fixed">Sinar Bahari</h1>
+<p class="text-label-md font-label-md text-on-tertiary-container mt-1">Admin POS</p>
+</div>
+<nav class="flex-1 overflow-y-auto py-sm">
+<ul class="flex flex-col h-full py-md">
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="text-primary-fixed border-l-4 border-primary-fixed bg-on-primary-fixed-variant flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+<span class="text-label-md font-label-md">Kasir</span>
+</a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+<span class="text-label-md font-label-md">Riwayat Transaksi</span>
+</a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span class="text-label-md font-label-md">Produk</span>
+</a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory</span>
+<span class="text-label-md font-label-md">Stok</span>
+</a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">payments</span>
+<span class="text-label-md font-label-md">Pengeluaran</span>
+</a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">assessment</span>
+<span class="text-label-md font-label-md">Laporan</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="border-t border-tertiary py-sm mt-auto">
+<ul>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="ml-[240px] flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="docked full-width top-0 sticky z-40 bg-surface dark:bg-surface border-b border-outline-variant h-[64px] px-lg w-full flex justify-between items-center">
+<div class="flex-1 max-w-md ml-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-md text-body-md font-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-shadow" placeholder="Cari Produk (F2)..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="flex items-center gap-sm pl-4 border-l border-outline-variant">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a retail staff member, wearing a clean uniform, set against a neutral studio background. The lighting is soft and flattering, creating a polished, modern corporate aesthetic. The image is cropped in a perfect circle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnrV6jNxus16eXNsDiXvG7YExMOILHMJQcKnVe97WH2NTCSGKt4dTq42OqOdEAdeqp9dxBvBefrCZFUSICnYbCL7eTuD9Y9_rVXbJRwRaFmiDj62e31Lb9cX0tVKoNwYumSkxjLciGDiNCgwnztYrYokpgov2-n0x-pHu_tuniMF2SblwPPwkQwdRB0MrxEgdjPjx8_imf2NB1mA-5vC8XXCjW4LNfN1edI02i9O6DWlhFN0J-SJ-f"/>
+<span class="text-body-sm font-body-sm text-on-surface font-medium hidden md:block">Admin 1</span>
+</div>
+</div>
+</header>
+<!-- POS Workspace -->
+<main class="flex-1 flex flex-col lg:flex-row h-[calc(100vh-64px)] overflow-hidden">
+<!-- Products Area (65%) -->
+<section class="flex-1 lg:w-[65%] flex flex-col bg-background p-md overflow-hidden">
+<div class="flex justify-between items-center mb-md">
+<h2 class="text-headline-md font-headline-md text-on-surface">Menu Produk</h2>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-primary-container text-on-primary rounded text-label-md font-label-md">Semua</button>
+<button class="px-3 py-1 bg-surface-container-highest text-on-surface rounded text-label-md font-label-md hover:bg-surface-container-high border border-outline-variant">Bakso</button>
+<button class="px-3 py-1 bg-surface-container-highest text-on-surface rounded text-label-md font-label-md hover:bg-surface-container-high border border-outline-variant">Minuman</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto pr-2 pb-4">
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-md">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm flex flex-col hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="aspect-square rounded-md bg-surface-container-highest mb-2 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A close-up, appetizing top-down view of Bakso Jando, a traditional Indonesian meatball soup. The meatballs are plump and rest in a clear, rich broth garnished with fresh green celery and fried shallots. The lighting is bright and warm, emphasizing the food's texture within a clean, modern white ceramic bowl." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2Tq2WGa8aUegXdU0OfVdI9RmKPJjT7KQrZlIJ1o6Vgnb2M2gyzHVzUYQl2-njImTxuhMGHB4Qqln9dKpCRvQx0IHDXzj-Zmffcdwvy0u9u_2iP7PmwoqV5O7pqL-Q95Vpuu30ao1Hq1wsjpQbWeDT83TA30iPmzsMFcDhzCWSMuprCEOub0Y5bmkyPP04sI4fGuvfijchuxWJoVrUcJzSiozt4SyF2hwl0g3Ssnj1ee8KL5jKW-m7"/>
+<div class="absolute top-1 right-1 bg-surface-container-lowest/90 px-1.5 py-0.5 rounded text-[10px] font-medium text-on-surface shadow-sm border border-outline-variant">
+                                    99+
+                                </div>
+</div>
+<h3 class="text-label-bold font-label-bold text-on-surface line-clamp-2 mb-1">Bakso Jando</h3>
+<div class="mt-auto flex justify-between items-center pt-2">
+<span class="text-body-sm font-body-sm text-primary font-semibold">Rp 18.000</span>
+<button class="w-8 h-8 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface rounded flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm flex flex-col hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="aspect-square rounded-md bg-surface-container-highest mb-2 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A close-up, appetizing view of Bakso Mercon, a spicy Indonesian meatball. The large meatball is split slightly open revealing a fiery red chili filling inside, set in a light broth. The lighting is bright and crisp, highlighting the vibrant red of the chili against the grey meatball, presented in a minimalist white bowl." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP_mjDGCLpm3h8Kd4MurJt8_k-gtqB_1yxqUi9q2E0ZUTEaG6XDu_NrKDenlETKgrFBz0qX2wZdhBxa-u3N-JQ-vEwV1NlAg7DNnr_v1jiLMWv9SvzR5yL114N6IoCHClTkpjYP1ikkW5nfjJS0pjw3rV6wuKAIziH_JHcwOaurB5YQM6jDoidK4ZNTZxSfQ_GotX4Q5LgwZvpbygCo3bm34_UejxRSYnAFQBFcKul93-0sgTcOPzI"/>
+<div class="absolute top-1 right-1 bg-error-container px-1.5 py-0.5 rounded text-[10px] font-medium text-on-error-container shadow-sm border border-error">
+                                    12
+                                </div>
+</div>
+<h3 class="text-label-bold font-label-bold text-on-surface line-clamp-2 mb-1">Bakso Mercon</h3>
+<div class="mt-auto flex justify-between items-center pt-2">
+<span class="text-body-sm font-body-sm text-primary font-semibold">Rp 20.000</span>
+<button class="w-8 h-8 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface rounded flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm flex flex-col hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="aspect-square rounded-md bg-surface-container-highest mb-2 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist studio shot of a medium-sized plain Indonesian meatball (Bakso Sedang) resting on a simple white ceramic spoon. The background is a soft, solid light grey. The lighting is diffused and professional, casting soft shadows and highlighting the texture of the meatball." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXuQPgEOLHswx1epBPJKkZ_HCbws_4qYq4yQaDg8k-RZX5qQbKYIwOkzHr95vpV79y3Hoi4WDZk5LLnm9I_LLgcW-8_l5ygrtOhzI-wp6JSjs72U4x9diwdgs5Kw2GcRATeTfwqY3vcoxlve0BVFElS0i24pRzpmRyBRPKKOzeT_l_9iYlNMJ-miMFfsYMuTXL0KCqHvzoU0inbc8Dmu4oW_Vlvv6NHPNUjt3FuizA-5oRhgSIXEBf"/>
+<div class="absolute top-1 right-1 bg-surface-container-lowest/90 px-1.5 py-0.5 rounded text-[10px] font-medium text-on-surface shadow-sm border border-outline-variant">
+                                    50
+                                </div>
+</div>
+<h3 class="text-label-bold font-label-bold text-on-surface line-clamp-2 mb-1">Bakso Sedang</h3>
+<div class="mt-auto flex justify-between items-center pt-2">
+<span class="text-body-sm font-body-sm text-primary font-semibold">Rp 15.000</span>
+<button class="w-8 h-8 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface rounded flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm flex flex-col hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="aspect-square rounded-md bg-surface-container-highest mb-2 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A top-down macro shot of several small Indonesian meatballs (Bakso Kecil) arranged neatly in a grid pattern on a pristine white surface. The lighting is high-key and uniform, creating a modern, clinical, and highly organized visual aesthetic typical of premium food ingredient catalogues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwUBPLxA3wobJ-XC0o1kL6awEnDCpIyVJu6zuxPcTN8Ac0MBckOT_5u_XrTdXOmQccZz3kHIhve3bMScn7IbnkVKhQaUYDbVldNo_p421kFQXGgxwID7a9N0M6nG3RsHaZ7kWtKFr22zQTDUfe0Ft4VLriXJuyR97lR5qIPI9ULthN6af58Heuw-8XHKZwJgBuACOO8TffjLDr2SgQuKKL-45gFMeuzkB2YR3lv1nA-3Z5SvEO14J-"/>
+<div class="absolute top-1 right-1 bg-surface-container-lowest/90 px-1.5 py-0.5 rounded text-[10px] font-medium text-on-surface shadow-sm border border-outline-variant">
+                                    99+
+                                </div>
+</div>
+<h3 class="text-label-bold font-label-bold text-on-surface line-clamp-2 mb-1">Bakso Kecil</h3>
+<div class="mt-auto flex justify-between items-center pt-2">
+<span class="text-body-sm font-body-sm text-primary font-semibold">Rp 2.500</span>
+<button class="w-8 h-8 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface rounded flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm flex flex-col hover:bg-surface-container-low transition-colors cursor-pointer group opacity-60">
+<div class="aspect-square rounded-md bg-surface-container-highest mb-2 overflow-hidden relative grayscale">
+<img class="w-full h-full object-cover" data-alt="A beautifully lit studio photograph of a dark, almost black fishball (Bakso Ikan Hitam) presented on a sleek grey slate board. The lighting is dramatic but clean, emphasizing the glossy texture of the fishball against the matte background, suited for a high-end culinary presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNP2e3A52-hen3SM8uVWHWH7b0lQZ-zRfXsFHgI1IP7WxyTdAFJiL5lmOUk6TFRj_URBmp5uC8HzeTcTKAhQVrQxr0tFwytpEalTb93ryVwNh6o_hBeZ8vk5Df4xzsXxEbYvfd5Zzzebm4LahBe393w3behqGnKy8y5FQ_L8kka7BhZFTOeKJyE245YZhWn2qiq13PAV97_RgouqYCJ3aNj-MG4zwnn0GQiRze-TOs7-8WMOItbLWQ"/>
+<div class="absolute top-1 right-1 bg-error-container px-1.5 py-0.5 rounded text-[10px] font-medium text-error shadow-sm border border-error">
+                                    Habis
+                                </div>
+</div>
+<h3 class="text-label-bold font-label-bold text-on-surface line-clamp-2 mb-1">Bakso Ikan Hitam</h3>
+<div class="mt-auto flex justify-between items-center pt-2">
+<span class="text-body-sm font-body-sm text-on-surface-variant font-semibold">Rp 12.000</span>
+<button class="w-8 h-8 bg-surface-container-highest text-on-surface-variant rounded flex items-center justify-center cursor-not-allowed border border-outline-variant" disabled="">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cart Area (35%) -->
+<aside class="w-full lg:w-[320px] xl:w-[400px] bg-surface-container-lowest border-l border-outline-variant flex flex-col h-full shadow-[-4px_0_12px_rgba(0,0,0,0.02)] z-10">
+<!-- Cart Header -->
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface">
+<h2 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">shopping_cart</span>
+                        Keranjang
+                    </h2>
+<button class="text-error hover:bg-error-container p-1.5 rounded transition-colors" title="Kosongkan">
+<span class="material-symbols-outlined text-[20px]">delete_sweep</span>
+</button>
+</div>
+<!-- Cart Items List -->
+<div class="flex-1 overflow-y-auto bg-surface-container-lowest">
+<!-- Item 1 -->
+<div class="p-sm px-md border-b border-surface-variant hover:bg-surface-container-low transition-colors flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-body-md font-body-md font-medium text-on-surface">Bakso Jando</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant font-mono-data">Rp 36.000</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center bg-surface-container-highest rounded border border-outline-variant h-8">
+<button class="w-8 h-full flex items-center justify-center text-on-surface hover:bg-outline-variant/20 transition-colors">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<input class="w-10 h-full text-center bg-transparent border-x border-outline-variant text-body-sm font-body-sm font-medium p-0 focus:ring-0" type="text" value="2"/>
+<button class="w-8 h-full flex items-center justify-center text-on-surface hover:bg-outline-variant/20 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button class="text-on-surface-variant hover:text-error p-1">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-sm px-md border-b border-surface-variant hover:bg-surface-container-low transition-colors flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-body-md font-body-md font-medium text-on-surface">Bakso Mercon</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant font-mono-data">Rp 20.000</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center bg-surface-container-highest rounded border border-outline-variant h-8">
+<button class="w-8 h-full flex items-center justify-center text-on-surface hover:bg-outline-variant/20 transition-colors">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<input class="w-10 h-full text-center bg-transparent border-x border-outline-variant text-body-sm font-body-sm font-medium p-0 focus:ring-0" type="text" value="1"/>
+<button class="w-8 h-full flex items-center justify-center text-on-surface hover:bg-outline-variant/20 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button class="text-on-surface-variant hover:text-error p-1">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Cart Summary & Action -->
+<div class="bg-surface p-md border-t border-outline-variant shadow-[0_-4px_12px_rgba(0,0,0,0.02)]">
+<div class="flex justify-between items-center mb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Subtotal</span>
+<span class="text-body-sm font-body-sm text-on-surface font-mono-data">Rp 56.000</span>
+</div>
+<div class="flex justify-between items-center mb-3">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Pajak (10%)</span>
+<span class="text-body-sm font-body-sm text-on-surface font-mono-data">Rp 5.600</span>
+</div>
+<div class="border-t border-dashed border-outline-variant pt-3 mb-4 flex justify-between items-end">
+<span class="text-body-lg font-body-lg font-semibold text-on-surface">Total</span>
+<span class="text-display-price font-display-price text-primary">Rp 61.600</span>
+</div>
+<button class="w-full bg-primary-container text-on-primary h-14 rounded-lg text-headline-md font-headline-md font-bold shadow-sm hover:bg-primary transition-colors flex items-center justify-center gap-2 active:scale-[0.98]">
+<span class="material-symbols-outlined">payments</span>
+                        Bayar
+                    </button>
+</div>
+</aside>
+</main>
+</div>
+</body></html>

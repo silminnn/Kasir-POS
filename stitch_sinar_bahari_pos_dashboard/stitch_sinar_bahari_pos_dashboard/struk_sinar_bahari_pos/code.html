@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Receipt Preview - Sinar Bahari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#0039b5",
+                        "tertiary-container": "#595c5e",
+                        "on-tertiary-container": "#d2d4d6",
+                        "inverse-surface": "#213145",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary": "#414546",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed": "#191c1e",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001551",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-primary-container": "#cad3ff",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#dce1ff",
+                        "secondary-container": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#1d4ed8",
+                        "outline": "#747686",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b7c4ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary": "#565e74",
+                        "outline-variant": "#c4c5d7",
+                        "primary": "#0037b0",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-tint": "#2151da",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "mono-data": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "display-price": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "mono-data": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-price": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .zigzag-bottom {
+            background: linear-gradient(-45deg, transparent 16px, #ffffff 0), linear-gradient(45deg, transparent 16px, #ffffff 0);
+            background-repeat: repeat-x;
+            background-position: left bottom;
+            background-size: 22px 32px;
+            content: "";
+            display: block;
+            width: 100%;
+            height: 32px;
+        }
+        .zigzag-top {
+            background: linear-gradient(-45deg, #ffffff 16px, transparent 0), linear-gradient(45deg, #ffffff 16px, transparent 0);
+            background-repeat: repeat-x;
+            background-position: left top;
+            background-size: 22px 32px;
+            content: "";
+            display: block;
+            width: 100%;
+            height: 32px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex items-center justify-center p-md sm:p-lg lg:p-xl overflow-hidden relative">
+<!-- Background Decoration (Subtle modern touch) -->
+<div class="absolute inset-0 pointer-events-none z-0 opacity-30">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary-container blur-[100px] opacity-20"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-surface-variant blur-[120px] opacity-40"></div>
+</div>
+<!-- Main Container -->
+<main class="w-full max-w-[480px] z-10 flex flex-col items-center">
+<!-- Header Actions (Top) -->
+<div class="w-full flex justify-between items-center mb-lg">
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+                Kembali
+            </button>
+<h1 class="font-headline-md text-headline-md text-on-surface">Pratinjau Struk</h1>
+<div class="w-[72px]"></div> <!-- Spacer for balance -->
+</div>
+<!-- Receipt Area -->
+<div class="relative w-full max-w-[360px] mx-auto filter drop-shadow-xl flex flex-col">
+<!-- Thermal Paper Top Edge -->
+<div class="zigzag-top rotate-180"></div>
+<!-- Receipt Content -->
+<div class="bg-[#ffffff] px-lg py-xl text-on-surface font-mono-data text-mono-data w-full">
+<!-- Receipt Header -->
+<div class="text-center mb-lg border-b border-dashed border-outline-variant pb-md">
+<h2 class="font-bold text-headline-md mb-xs">BAKSO IKAN SINAR BAHARI</h2>
+<p class="text-body-sm text-on-surface-variant mb-md">Jl. Sudirman No. 45, Jakarta Pusat<br/>Telp: (021) 555-0123</p>
+<div class="text-left text-label-md grid grid-cols-2 gap-y-xs">
+<span class="text-on-surface-variant">No. Transaksi</span>
+<span class="text-right">TRX-20231027-001</span>
+<span class="text-on-surface-variant">Tgl/Waktu</span>
+<span class="text-right">27 Okt 2023 14:30</span>
+<span class="text-on-surface-variant">Kasir</span>
+<span class="text-right">Budi S.</span>
+</div>
+</div>
+<!-- Items List -->
+<div class="mb-lg border-b border-dashed border-outline-variant pb-md">
+<div class="flex justify-between font-bold mb-sm">
+<span>Item</span>
+<span>Total</span>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Item 1 -->
+<div class="flex flex-col">
+<div class="flex justify-between">
+<span>Bakso Jando</span>
+<span>Rp 30.000</span>
+</div>
+<div class="text-on-surface-variant text-label-md">
+                                2 x Rp 15.000
+                            </div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col">
+<div class="flex justify-between">
+<span>Bakso Mercon</span>
+<span>Rp 20.000</span>
+</div>
+<div class="text-on-surface-variant text-label-md">
+                                1 x Rp 20.000
+                            </div>
+</div>
+</div>
+</div>
+<!-- Calculations -->
+<div class="mb-lg border-b border-dashed border-outline-variant pb-md flex flex-col gap-xs">
+<div class="flex justify-between text-on-surface-variant">
+<span>Subtotal</span>
+<span>Rp 50.000</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Pajak (10%)</span>
+<span>Rp 5.000</span>
+</div>
+<div class="flex justify-between font-bold text-headline-md mt-sm">
+<span>Total</span>
+<span>Rp 55.000</span>
+</div>
+</div>
+<!-- Payment Info -->
+<div class="mb-xl border-b border-dashed border-outline-variant pb-md flex flex-col gap-xs">
+<div class="flex justify-between text-on-surface-variant">
+<span>Tunai</span>
+<span>Rp 100.000</span>
+</div>
+<div class="flex justify-between">
+<span>Kembalian</span>
+<span>Rp 45.000</span>
+</div>
+</div>
+<!-- Footer -->
+<div class="text-center mt-md">
+<p class="font-bold text-sm">Terima kasih telah berbelanja</p>
+<p class="text-label-md text-on-surface-variant mt-xs">Silakan datang kembali</p>
+<!-- Barcode Placeholder (Visual only) -->
+<div class="mt-md flex justify-center opacity-70">
+<div class="h-10 w-full flex items-center justify-center gap-[2px]">
+<div class="h-full w-[2px] bg-on-surface"></div>
+<div class="h-full w-[4px] bg-on-surface"></div>
+<div class="h-full w-[1px] bg-on-surface"></div>
+<div class="h-full w-[3px] bg-on-surface"></div>
+<div class="h-full w-[2px] bg-on-surface"></div>
+<div class="h-full w-[5px] bg-on-surface"></div>
+<div class="h-full w-[1px] bg-on-surface"></div>
+<div class="h-full w-[3px] bg-on-surface"></div>
+<div class="h-full w-[2px] bg-on-surface"></div>
+<div class="h-full w-[4px] bg-on-surface"></div>
+<div class="h-full w-[1px] bg-on-surface"></div>
+<div class="h-full w-[2px] bg-on-surface"></div>
+<div class="h-full w-[3px] bg-on-surface"></div>
+<div class="h-full w-[5px] bg-on-surface"></div>
+<div class="h-full w-[1px] bg-on-surface"></div>
+<div class="h-full w-[2px] bg-on-surface"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Thermal Paper Bottom Edge -->
+<div class="zigzag-bottom"></div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex gap-md mt-xl">
+<button class="flex-1 bg-surface-container-low text-primary-container border border-outline-variant hover:bg-surface-variant font-label-bold text-label-bold py-md px-lg rounded-lg transition-colors flex justify-center items-center gap-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add_circle</span>
+                Transaksi Baru
+            </button>
+<button class="flex-1 bg-primary-container text-on-primary hover:bg-primary font-label-bold text-label-bold py-md px-lg rounded-lg transition-colors flex justify-center items-center gap-sm shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">print</span>
+                Cetak Struk
+            </button>
+</div>
+</main>
+</body></html>

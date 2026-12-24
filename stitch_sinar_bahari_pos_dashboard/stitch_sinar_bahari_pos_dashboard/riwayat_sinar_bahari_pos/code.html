@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sinar Bahari - Riwayat Transaksi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#0039b5",
+                        "tertiary-container": "#595c5e",
+                        "on-tertiary-container": "#d2d4d6",
+                        "inverse-surface": "#213145",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary": "#414546",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed": "#191c1e",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001551",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-primary-container": "#cad3ff",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#dce1ff",
+                        "secondary-container": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#1d4ed8",
+                        "outline": "#747686",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b7c4ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary": "#565e74",
+                        "outline-variant": "#c4c5d7",
+                        "primary": "#0037b0",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-tint": "#2151da",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "mono-data": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "display-price": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "mono-data": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-price": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col bg-inverse-surface w-[240px] h-full fixed left-0 top-0 border-r border-outline-variant py-md z-50">
+<!-- Header -->
+<div class="px-md mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="text-headline-md font-headline-md font-bold text-on-primary-fixed">B</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-headline-md font-headline-md font-bold text-primary-fixed truncate">Sinar Bahari</span>
+<span class="text-label-md font-label-md text-tertiary-fixed-dim truncate">Admin POS</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex-1 flex flex-col gap-1">
+<!-- Dashboard (Inactive) -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors text-label-md font-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary-fixed">dashboard</span>
+                Dashboard
+            </a>
+<!-- Kasir (Inactive) -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors text-label-md font-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary-fixed">point_of_sale</span>
+                Kasir
+            </a>
+<!-- Riwayat Transaksi (ACTIVE) -->
+<a class="text-primary-fixed border-l-4 border-primary-fixed bg-on-primary-fixed-variant flex items-center gap-sm px-md py-sm scale-95 duration-150 text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+                Riwayat Transaksi
+            </a>
+<!-- Produk (Inactive) -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors text-label-md font-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary-fixed">inventory_2</span>
+                Produk
+            </a>
+<!-- Stok (Inactive) -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors text-label-md font-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary-fixed">inventory</span>
+                Stok
+            </a>
+<!-- Pengeluaran (Inactive) -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors text-label-md font-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary-fixed">payments</span>
+                Pengeluaran
+            </a>
+<!-- Laporan (Inactive) -->
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors text-label-md font-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary-fixed">assessment</span>
+                Laporan
+            </a>
+</div>
+<!-- Footer Tabs -->
+<div class="mt-auto flex flex-col gap-1 pt-md border-t border-tertiary/30 px-sm">
+<a class="text-on-tertiary-container flex items-center gap-sm px-sm py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors text-label-md font-label-md group rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary-fixed">settings</span>
+                Settings
+            </a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-sm py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors text-label-md font-label-md group rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary-fixed">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-[240px] min-h-screen w-full">
+<!-- TopNavBar -->
+<header class="hidden md:flex bg-surface top-0 sticky z-40 border-b border-outline-variant justify-between items-center h-[64px] px-lg w-full">
+<div class="flex items-center gap-sm bg-surface-container-low px-sm py-xs rounded-lg border border-outline-variant focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all w-[320px]">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant w-full p-0" placeholder="Search across app..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors p-sm rounded-full focus:ring-2 focus:ring-primary outline-none">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors p-sm rounded-full focus:ring-2 focus:ring-primary outline-none">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container border border-outline-variant overflow-hidden cursor-pointer ml-sm">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A small, professional avatar portrait of a modern retail manager, soft lighting, clean studio background, conveying approachability and competence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRhEzjjwEndQKaeHKob0jBBvfOqrOSAjs_nEm-fsNICl4cqvBIOOX6M97zBwqHCNQzxRUcRQYFUBFDBFPVU2FgyjZraDke5zNFNHjpl8-FHne59q4ZxrupxOvacLoV7koFEwZZo8xkwbwINYzpMyBbMa2nuCUW3qf8zdP1tCilRtYYp1i5acZI0Sf0BJ72ppYQDNmsn_IUzp_c7c8H2aKgC0aVdxTjNAKD1GdnjHvdqf1jTyXNxRxN"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-container-margin w-full max-w-[1200px] mx-auto flex flex-col">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Riwayat Transaksi</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Review and manage past point-of-sale orders.</p>
+</div>
+<!-- Action / Export (Optional but good practice) -->
+<button class="bg-surface border border-outline-variant text-on-surface text-label-bold font-label-bold px-md py-sm rounded-DEFAULT flex items-center gap-sm hover:bg-surface-container-low transition-colors focus:ring-2 focus:ring-primary h-9">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export CSV
+                </button>
+</div>
+<!-- Filters Bar (Bento-esque structured layout) -->
+<div class="bg-surface border border-outline-variant rounded-lg p-sm mb-md flex flex-wrap gap-sm items-center shadow-sm">
+<!-- Date Range -->
+<div class="flex items-center border border-outline-variant rounded-DEFAULT bg-surface-container-lowest px-sm py-[6px] flex-1 min-w-[200px]">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-sm">calendar_today</span>
+<input class="bg-transparent border-none p-0 text-body-sm font-body-sm text-on-surface focus:ring-0 w-full" readonly="" type="text" value="Oct 24, 2023 - Oct 31, 2023"/>
+</div>
+<!-- Payment Method Dropdown -->
+<div class="flex items-center border border-outline-variant rounded-DEFAULT bg-surface-container-lowest px-sm py-[6px] flex-1 min-w-[150px]">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-sm">payments</span>
+<select class="bg-transparent border-none p-0 text-body-sm font-body-sm text-on-surface focus:ring-0 w-full cursor-pointer appearance-none">
+<option value="all">Semua Metode</option>
+<option value="cash">Tunai</option>
+<option value="qris">QRIS</option>
+<option value="transfer">Transfer Bank</option>
+</select>
+</div>
+<!-- Specific Search -->
+<div class="flex items-center border border-outline-variant rounded-DEFAULT bg-surface-container-lowest px-sm py-[6px] flex-[2] min-w-[250px] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-sm">search</span>
+<input class="bg-transparent border-none p-0 text-body-sm font-body-sm text-on-surface focus:ring-0 w-full placeholder:text-on-surface-variant" placeholder="Cari ID Transaksi atau Kasir..." type="text"/>
+</div>
+</div>
+<!-- Table Container (Dense, Clean) -->
+<div class="bg-surface border border-outline-variant rounded-lg overflow-x-auto shadow-sm flex-1">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-md py-sm font-label-bold text-label-bold text-on-surface-variant w-32">Transaction ID</th>
+<th class="px-md py-sm font-label-bold text-label-bold text-on-surface-variant w-40">Date &amp; Time</th>
+<th class="px-md py-sm font-label-bold text-label-bold text-on-surface-variant w-32">Cashier</th>
+<th class="px-md py-sm font-label-bold text-label-bold text-on-surface-variant text-right w-32">Total</th>
+<th class="px-md py-sm font-label-bold text-label-bold text-on-surface-variant w-32">Payment</th>
+<th class="px-md py-sm font-label-bold text-label-bold text-on-surface-variant w-32">Status</th>
+<th class="px-md py-sm font-label-bold text-label-bold text-on-surface-variant text-center w-24">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface">#TRX-89021</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">31 Oct 2023, 14:30</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Budi Santoso</td>
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface text-right">Rp 45.000</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">QRIS</td>
+<td class="px-md py-[8px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label-bold text-[10px] uppercase tracking-wider">Selesai</span>
+</td>
+<td class="px-md py-[8px] text-center">
+<div class="flex justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Detail">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Print Receipt">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-bright hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface">#TRX-89020</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">31 Oct 2023, 14:15</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Ani Widya</td>
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface text-right">Rp 120.000</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Tunai</td>
+<td class="px-md py-[8px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label-bold text-[10px] uppercase tracking-wider">Selesai</span>
+</td>
+<td class="px-md py-[8px] text-center">
+<div class="flex justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Detail">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Print Receipt">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface">#TRX-89019</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">31 Oct 2023, 13:50</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Budi Santoso</td>
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface text-right">Rp 30.000</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Transfer Bank</td>
+<td class="px-md py-[8px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-error-container text-on-error-container font-label-bold text-[10px] uppercase tracking-wider">Dibatalkan</span>
+</td>
+<td class="px-md py-[8px] text-center">
+<div class="flex justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Detail">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<!-- Print disabled for cancelled -->
+<button class="p-1 rounded text-outline/30 cursor-not-allowed" title="Print Unavailable">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-bright hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface">#TRX-89018</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">31 Oct 2023, 13:22</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Ani Widya</td>
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface text-right">Rp 75.000</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">QRIS</td>
+<td class="px-md py-[8px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label-bold text-[10px] uppercase tracking-wider">Selesai</span>
+</td>
+<td class="px-md py-[8px] text-center">
+<div class="flex justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Detail">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Print Receipt">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface">#TRX-89017</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">31 Oct 2023, 12:45</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Budi Santoso</td>
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface text-right">Rp 15.000</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Tunai</td>
+<td class="px-md py-[8px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label-bold text-[10px] uppercase tracking-wider">Selesai</span>
+</td>
+<td class="px-md py-[8px] text-center">
+<div class="flex justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Detail">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Print Receipt">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="bg-surface-bright hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface">#TRX-89016</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">31 Oct 2023, 12:10</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Ani Widya</td>
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface text-right">Rp 55.000</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Tunai</td>
+<td class="px-md py-[8px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label-bold text-[10px] uppercase tracking-wider">Selesai</span>
+</td>
+<td class="px-md py-[8px] text-center">
+<div class="flex justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Detail">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Print Receipt">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fill remaining to show density -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface">#TRX-89015</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">31 Oct 2023, 11:30</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">Budi Santoso</td>
+<td class="px-md py-[8px] font-mono-data text-mono-data text-on-surface text-right">Rp 90.000</td>
+<td class="px-md py-[8px] font-body-sm text-body-sm text-on-surface">QRIS</td>
+<td class="px-md py-[8px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label-bold text-[10px] uppercase tracking-wider">Selesai</span>
+</td>
+<td class="px-md py-[8px] text-center">
+<div class="flex justify-center gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Detail">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" title="Print Receipt">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination (Bottom aligned) -->
+<div class="flex items-center justify-between mt-md py-sm">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Showing 1 to 10 of 142 entries</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary-container text-on-primary-container font-label-bold text-label-bold">
+                        1
+                    </button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-label-bold text-label-bold">
+                        2
+                    </button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-label-bold text-label-bold">
+                        3
+                    </button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-label-bold text-label-bold">
+                        15
+                    </button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

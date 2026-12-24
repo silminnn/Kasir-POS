@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stok Keluar - Bakso Ikan Sinar Bahari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#2151da",
+                      "surface-bright": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#cad3ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "on-tertiary-fixed": "#191c1e",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "outline-variant": "#c4c5d7",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#0b1c30",
+                      "on-tertiary-container": "#d2d4d6",
+                      "background": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-fixed": "#131b2e",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#dae2fd",
+                      "inverse-primary": "#b7c4ff",
+                      "primary-container": "#1d4ed8",
+                      "outline": "#747686",
+                      "on-surface-variant": "#434655",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#dce1ff",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#595c5e",
+                      "surface-dim": "#cbdbf5",
+                      "secondary": "#565e74",
+                      "surface-container": "#e5eeff",
+                      "on-secondary-container": "#5c647a",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-background": "#0b1c30",
+                      "tertiary-fixed": "#e0e3e5",
+                      "surface": "#f8f9ff",
+                      "on-primary-fixed": "#001551",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "secondary-fixed": "#dae2fd",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-primary-fixed-variant": "#0039b5",
+                      "primary": "#0037b0",
+                      "tertiary": "#414546"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-margin": "24px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "base": "4px",
+                      "gutter": "16px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter", "sans-serif"],
+                      "label-bold": ["Inter", "sans-serif"],
+                      "body-md": ["Inter", "sans-serif"],
+                      "headline-lg": ["Inter", "sans-serif"],
+                      "label-md": ["Inter", "sans-serif"],
+                      "mono-data": ["monospace"],
+                      "display-price": ["Inter", "sans-serif"],
+                      "headline-md": ["Inter", "sans-serif"],
+                      "body-sm": ["Inter", "sans-serif"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-bold": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "display-price": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<aside class="w-[240px] h-full fixed left-0 top-0 bg-inverse-surface border-r border-outline-variant flex flex-col py-md z-50">
+<div class="px-md mb-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="storefront">storefront</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary-fixed">Sinar Bahari</h1>
+<p class="text-label-md font-label-md text-on-tertiary-container">Admin POS</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs px-xs">
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded-lg hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded-lg hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="text-label-md font-label-md">Kasir</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded-lg hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-md font-label-md">Riwayat Transaksi</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded-lg hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-label-md font-label-md">Produk</span>
+</a>
+<a class="text-primary-fixed border-l-4 border-primary-fixed bg-on-primary-fixed-variant flex items-center gap-sm px-md py-sm rounded-r-lg hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory" style="font-variation-settings: 'FILL' 1;">inventory</span>
+<span class="text-label-md font-label-md">Stok</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded-lg hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-label-md font-label-md">Pengeluaran</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded-lg hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="text-label-md font-label-md">Laporan</span>
+</a>
+</nav>
+<div class="px-xs mt-auto pt-md border-t border-outline-variant/20 flex flex-col gap-xs">
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded-lg hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="text-error-container flex items-center gap-sm px-md py-sm rounded-lg hover:bg-error/20 hover:text-error-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[240px] flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface h-[64px] px-lg border-b border-outline-variant flex justify-between items-center sticky top-0 z-40 w-full">
+<div class="flex items-center gap-md">
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface">Bakso Ikan Sinar Bahari</h2>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center ml-sm overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a restaurant manager in a modern light-mode setting. Neutral background, soft professional lighting, conveying trustworthiness and competence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDllZR3KJJ9RXMT_2I4b2d70DtNALXaUYcuSC7HsZ9QOvicGhDHRJOBiMlbM-qDv8FkbKOuM2kmBIdsq71BgNkF6X4epp-yiviL-y5q2CsGUREtKo5s-NcpQrW2VkexuNdAlRTEy9Cj5pva2Kz2onGe0v778fQz7yi8SBugq2chGuLX2tdxRW1T_U43xqT_2fYA0QnpXD-P3891_OB_Hy-bn4bCloknZ8cUFS4QzP259KzO_ah5up58"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-container-margin flex-1 flex flex-col gap-lg">
+<!-- Breadcrumbs & Header -->
+<div>
+<nav class="flex items-center text-body-sm font-body-sm text-on-surface-variant mb-xs">
+<a class="hover:text-primary transition-colors" href="#">Stok</a>
+<span class="material-symbols-outlined text-[16px] mx-xs" data-icon="chevron_right">chevron_right</span>
+<span class="text-on-surface">Stok Keluar</span>
+</nav>
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Tambah Stok Keluar</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-xs">Catat produk yang keluar dari inventaris (rusak, hilang, dll).</p>
+</div>
+</div>
+</div>
+<!-- Form Container -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm max-w-3xl">
+<form class="flex flex-col gap-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Product Select -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Produk <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full h-11 px-sm border border-outline-variant rounded-lg bg-surface text-body-md font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary appearance-none">
+<option disabled="" selected="" value="">Pilih Produk</option>
+<option value="1">Bakso Urat Besar</option>
+<option value="2">Bakso Halus Sedang</option>
+<option value="3">Tahu Bakso</option>
+<option value="4">Pangsit Goreng</option>
+<option value="5">Mie Kuning</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+<!-- Quantity -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Jumlah Keluar <span class="text-error">*</span></label>
+<div class="flex h-11 border border-outline-variant rounded-lg overflow-hidden focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+<button class="w-11 h-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors border-r border-outline-variant" type="button">
+<span class="material-symbols-outlined" data-icon="remove">remove</span>
+</button>
+<input class="flex-1 h-full px-sm bg-surface text-center font-mono-data text-mono-data text-on-surface border-none focus:ring-0" min="1" placeholder="0" type="number"/>
+<button class="w-11 h-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors border-l border-outline-variant" type="button">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<!-- Reason Select -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Alasan <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full h-11 px-sm border border-outline-variant rounded-lg bg-surface text-body-md font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary appearance-none">
+<option disabled="" selected="" value="">Pilih Alasan</option>
+<option value="rusak">Rusak</option>
+<option value="hilang">Hilang</option>
+<option value="internal">Penggunaan Internal</option>
+<option value="koreksi">Koreksi Stok</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+<!-- Date -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Tanggal <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full h-11 px-sm pl-10 border border-outline-variant rounded-lg bg-surface text-body-md font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" type="date"/>
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+</div>
+<!-- Notes -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Catatan (Opsional)</label>
+<textarea class="w-full p-sm border border-outline-variant rounded-lg bg-surface text-body-md font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary min-h-[100px] resize-y" placeholder="Tambahkan keterangan detail..."></textarea>
+</div>
+<!-- Actions -->
+<div class="flex justify-end gap-sm pt-md border-t border-outline-variant mt-sm">
+<button class="h-11 px-lg border border-outline-variant rounded-lg text-body-md font-label-bold text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+                            Batal
+                        </button>
+<button class="h-11 px-lg bg-primary-container rounded-lg text-body-md font-label-bold text-on-primary hover:bg-primary transition-colors flex items-center gap-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="save">save</span>
+                            Simpan Stok Keluar
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+</body></html>

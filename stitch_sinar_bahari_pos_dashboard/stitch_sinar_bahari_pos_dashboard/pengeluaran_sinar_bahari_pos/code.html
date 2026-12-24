@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sinar Bahari POS - Pengeluaran</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#d3e4fe",
+                      "error": "#ba1a1a",
+                      "background": "#f8f9ff",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "surface-container-low": "#eff4ff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b7c4ff",
+                      "on-primary-container": "#cad3ff",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface": "#f8f9ff",
+                      "surface-tint": "#2151da",
+                      "surface-container": "#e5eeff",
+                      "on-secondary-container": "#5c647a",
+                      "surface-container-highest": "#d3e4fe",
+                      "error-container": "#ffdad6",
+                      "on-primary": "#ffffff",
+                      "outline": "#747686",
+                      "on-secondary": "#ffffff",
+                      "secondary-container": "#dae2fd",
+                      "on-surface-variant": "#434655",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#dce1ff",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "secondary": "#565e74",
+                      "on-primary-fixed": "#001551",
+                      "outline-variant": "#c4c5d7",
+                      "on-tertiary-container": "#d2d4d6",
+                      "inverse-on-surface": "#eaf1ff",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-background": "#0b1c30",
+                      "tertiary": "#414546",
+                      "surface-dim": "#cbdbf5",
+                      "primary": "#0037b0",
+                      "tertiary-container": "#595c5e",
+                      "primary-container": "#1d4ed8",
+                      "on-primary-fixed-variant": "#0039b5",
+                      "surface-bright": "#f8f9ff",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#0b1c30",
+                      "surface-container-high": "#dce9ff",
+                      "secondary-fixed": "#dae2fd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-margin": "24px",
+                      "base": "4px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "xs": "4px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "mono-data": [
+                              "monospace"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-bold": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-price": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "mono-data": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-bold": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-price": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 right-0 w-[calc(100%-240px)] h-16 bg-surface dark:bg-surface-container-lowest border-b border-outline-variant z-10 hidden md:flex justify-between items-center px-lg w-full">
+<!-- Search (Hidden on destination pages often, but kept for schema compliance) -->
+<div class="flex items-center bg-surface-container rounded-full px-4 py-2 w-96 ml-4">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-xl" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full focus:ring-0 p-0" placeholder="Cari..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-primary dark:text-primary-fixed-dim hover:text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-primary dark:text-primary-fixed-dim hover:text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-inverse-surface dark:bg-on-background text-primary-fixed-dim font-label-md text-label-md flex flex-col h-full py-lg z-20">
+<div class="px-lg mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center overflow-hidden">
+<img alt="Bakso Ikan Sinar Bahari Logo" class="w-full h-full object-cover" data-alt="A clean, minimalist logo mark for a modern POS system in a light mode aesthetic. A simple geometric fish icon in vibrant primary blue against a pure white circular background. Crisp lines, professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnqvWFd5QEOSDMs5z-BqH7ZFE5AIeAzYYOV7kXMfQ3RumA4kNgKNzVdiCs5cHD4QPO34YsY_946pTyKEGkSHnFhDsMVxlFn2t02JU22Bo5KdWPGv6qsNERqToQAOWbNMUob-ougnONmqw3WvDoOsmfYCzr4hQMoAZsbPp72FZOlj78ZEbWMLO584vintUitNXqqYcDk1wznP6t6-HchGZMDCl-4C35AIR8i-q7X4FURKlwVg8vFPql"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-surface-container-lowest">Sinar Bahari</h1>
+<p class="text-tertiary-fixed-dim text-body-sm opacity-80">POS System</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary-fixed-dim hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary-fixed-dim hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span>Kasir</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary-fixed-dim hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Riwayat Transaksi</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary-fixed-dim hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Produk</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary-fixed-dim hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory">inventory</span>
+<span>Stok</span>
+</a>
+</li>
+<!-- ACTIVE NAV ITEM -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary-fixed-dim border-l-4 border-primary bg-on-secondary-fixed-variant opacity-90 scale-[0.99] transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="payments" data-weight="fill" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Pengeluaran</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary-fixed-dim hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Laporan</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto px-2">
+<ul class="flex flex-col gap-1 border-t border-on-surface-variant pt-2">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary-fixed-dim hover:bg-on-secondary-fixed-variant hover:text-white transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary-fixed-dim hover:bg-on-secondary-fixed-variant hover:text-white transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[240px] md:pt-16 p-lg bg-background min-h-screen">
+<!-- Header Section -->
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Pengeluaran</h2>
+<button class="bg-primary-container text-white px-4 py-2 rounded flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span class="font-label-bold text-label-bold">Tambah Pengeluaran</span>
+</button>
+</div>
+<!-- Filter & Stats Row (Bento/Card style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-lg">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="trending_down">trending_down</span>
+</div>
+<div>
+<p class="text-secondary text-body-sm mb-1">Total Bulan Ini</p>
+<p class="font-headline-md text-headline-md text-on-surface">Rp 4.250.000</p>
+</div>
+</div>
+<!-- Filter Controls -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex items-center gap-4">
+<div class="flex-1">
+<label class="text-label-md font-label-md text-secondary block mb-1">Periode</label>
+<div class="relative">
+<select class="w-full h-[36px] bg-background border border-outline-variant rounded px-3 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary appearance-none">
+<option>Bulan Ini (Okt 2023)</option>
+<option>Bulan Lalu (Sep 2023)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-outline pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+<div class="flex-1">
+<label class="text-label-md font-label-md text-secondary block mb-1">Kategori</label>
+<div class="relative">
+<select class="w-full h-[36px] bg-background border border-outline-variant rounded px-3 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary appearance-none">
+<option>Semua Kategori</option>
+<option>Bahan Baku</option>
+<option>Operasional</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-outline pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-secondary font-label-bold text-label-bold border-b border-outline-variant">
+<th class="py-sm px-sm font-semibold">Tanggal</th>
+<th class="py-sm px-sm font-semibold">Kategori</th>
+<th class="py-sm px-sm font-semibold">Deskripsi</th>
+<th class="py-sm px-sm font-semibold text-right">Jumlah</th>
+<th class="py-sm px-sm font-semibold text-center w-24">Aksi</th>
+</tr>
+</thead>
+<tbody class="text-body-md text-on-surface font-mono-data">
+<tr class="border-b border-surface-variant hover:bg-surface-container transition-colors group">
+<td class="py-sm px-sm text-on-surface-variant">24 Okt 2023</td>
+<td class="py-sm px-sm">
+<span class="inline-flex items-center px-2 py-1 rounded bg-secondary-container text-on-secondary-container text-label-md font-label-md uppercase">
+                                Bahan Baku
+                            </span>
+</td>
+<td class="py-sm px-sm">Daging Sapi Giling (10kg)</td>
+<td class="py-sm px-sm text-right font-medium">Rp 1.200.000</td>
+<td class="py-sm px-sm text-center">
+<button class="text-outline hover:text-primary transition-colors p-1 rounded hover:bg-inverse-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-surface-variant bg-surface hover:bg-surface-container transition-colors group">
+<td class="py-sm px-sm text-on-surface-variant">23 Okt 2023</td>
+<td class="py-sm px-sm">
+<span class="inline-flex items-center px-2 py-1 rounded bg-tertiary-container text-on-tertiary text-label-md font-label-md uppercase">
+                                Gas &amp; Listrik
+                            </span>
+</td>
+<td class="py-sm px-sm">Gas LPG 12kg (2 Tabung)</td>
+<td class="py-sm px-sm text-right font-medium">Rp 420.000</td>
+<td class="py-sm px-sm text-center">
+<button class="text-outline hover:text-primary transition-colors p-1 rounded hover:bg-inverse-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container transition-colors group">
+<td class="py-sm px-sm text-on-surface-variant">22 Okt 2023</td>
+<td class="py-sm px-sm">
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-variant text-on-surface-variant text-label-md font-label-md uppercase">
+                                Lainnya
+                            </span>
+</td>
+<td class="py-sm px-sm">Plastik Kemasan &amp; Kertas Nasi</td>
+<td class="py-sm px-sm text-right font-medium">Rp 150.000</td>
+<td class="py-sm px-sm text-center">
+<button class="text-outline hover:text-primary transition-colors p-1 rounded hover:bg-inverse-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-surface-variant bg-surface hover:bg-surface-container transition-colors group">
+<td class="py-sm px-sm text-on-surface-variant">20 Okt 2023</td>
+<td class="py-sm px-sm">
+<span class="inline-flex items-center px-2 py-1 rounded bg-secondary-container text-on-secondary-container text-label-md font-label-md uppercase">
+                                Bahan Baku
+                            </span>
+</td>
+<td class="py-sm px-sm">Tepung Tapioka &amp; Bumbu</td>
+<td class="py-sm px-sm text-right font-medium">Rp 350.000</td>
+<td class="py-sm px-sm text-center">
+<button class="text-outline hover:text-primary transition-colors p-1 rounded hover:bg-inverse-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="px-md py-sm border-t border-outline-variant bg-surface-container-low flex justify-between items-center text-label-md text-secondary">
+<span>Menampilkan 1-4 dari 45 data</span>
+<div class="flex gap-2">
+<button class="p-1 rounded hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

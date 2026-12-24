@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - Bakso Ikan Sinar Bahari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-primary-fixed-variant": "#0039b5",
+                "tertiary-container": "#595c5e",
+                "on-tertiary-container": "#d2d4d6",
+                "inverse-surface": "#213145",
+                "on-secondary": "#ffffff",
+                "background": "#f8f9ff",
+                "surface-variant": "#d3e4fe",
+                "tertiary": "#414546",
+                "on-secondary-fixed-variant": "#3f465c",
+                "on-error-container": "#93000a",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "on-surface-variant": "#434655",
+                "on-tertiary-fixed": "#191c1e",
+                "primary-fixed-dim": "#b7c4ff",
+                "on-tertiary": "#ffffff",
+                "error": "#ba1a1a",
+                "on-primary-fixed": "#001551",
+                "surface": "#f8f9ff",
+                "on-tertiary-fixed-variant": "#444749",
+                "inverse-on-surface": "#eaf1ff",
+                "surface-bright": "#f8f9ff",
+                "on-surface": "#0b1c30",
+                "on-primary-container": "#cad3ff",
+                "on-background": "#0b1c30",
+                "primary-fixed": "#dce1ff",
+                "secondary-container": "#dae2fd",
+                "on-primary": "#ffffff",
+                "on-secondary-container": "#5c647a",
+                "surface-container-highest": "#d3e4fe",
+                "primary-container": "#1d4ed8",
+                "outline": "#747686",
+                "surface-dim": "#cbdbf5",
+                "surface-container-low": "#eff4ff",
+                "surface-container": "#e5eeff",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#b7c4ff",
+                "on-error": "#ffffff",
+                "secondary-fixed": "#dae2fd",
+                "secondary-fixed-dim": "#bec6e0",
+                "secondary": "#565e74",
+                "outline-variant": "#c4c5d7",
+                "primary": "#0037b0",
+                "on-secondary-fixed": "#131b2e",
+                "surface-tint": "#2151da",
+                "surface-container-high": "#dce9ff",
+                "surface-container-lowest": "#ffffff",
+                "tertiary-fixed": "#e0e3e5"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "md": "16px",
+                "xs": "4px",
+                "xl": "32px",
+                "lg": "24px",
+                "sm": "8px",
+                "gutter": "16px",
+                "base": "4px",
+                "container-margin": "24px"
+        },
+        "fontFamily": {
+                "body-md": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "mono-data": [
+                        "monospace"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "display-price": [
+                        "Inter"
+                ],
+                "label-bold": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-md": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "mono-data": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-price": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-bold": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-sm": [
+                        "13px",
+                        {
+                                "lineHeight": "18px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "18px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="w-[240px] h-full fixed left-0 top-0 border-r border-outline-variant bg-inverse-surface dark:bg-inverse-surface flex flex-col h-full py-md hidden md:flex z-50">
+<div class="px-md mb-xl flex items-center gap-sm">
+<img alt="Bakso Ikan Sinar Bahari Logo" class="w-10 h-10 rounded-full object-cover bg-white" data-alt="A minimalist logo for a fish meatball business. Clean lines, modern typography. Subtle maritime blue and white tones. Professional and appetizing. High quality, crisp vector style representation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoURLVIkbUdnnly8mwYFkUwSNkjHdlG2e7b8W8TxbI8aokLeEcV2RxI7mD2_8kjEgsqRXVr64Wl_BPPsUpKPiO5JwxLI40uSZVQ70uhgQHEGZR5vI7gOM0-Re87qu5SrwKPDRioYfb2ZgeBB7VOGKGBXAjit-4iCjsMeAmO7E-3HC2QD98mv66L-vZslK0kui859HU-OZj4eNaLScTUHLZKdjtZtbYElmaQJM8Q9yL_YF2EDV80yh8"/>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary-fixed">Sinar Bahari</h1>
+<p class="text-label-md font-label-md text-tertiary-fixed-dim">Admin POS</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="text-primary-fixed border-l-4 border-primary-fixed bg-on-primary-fixed-variant flex items-center gap-sm px-md py-sm scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="text-label-md font-label-md">Kasir</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-label-md font-label-md">Riwayat Transaksi</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-label-md font-label-md">Produk</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<span class="text-label-md font-label-md">Stok</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-md font-label-md">Pengeluaran</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-label-md font-label-md">Laporan</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs">
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant docked full-width top-0 sticky z-40 flex justify-between items-center h-[64px] px-lg w-full">
+<div class="flex items-center gap-md">
+<!-- Mobile Menu Toggle (Visible only on mobile) -->
+<button class="md:hidden text-on-surface p-sm hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface hidden md:block">Bakso Ikan Sinar Bahari</h2>
+</div>
+<div class="flex-1 flex justify-center max-w-md px-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-sm py-sm rounded-full border border-outline-variant bg-surface-container-lowest text-body-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="text-on-surface p-sm hover:bg-surface-container-low rounded-full transition-colors focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface p-sm hover:bg-surface-container-low rounded-full transition-colors focus:ring-2 focus:ring-primary hidden sm:block">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center ml-sm cursor-pointer border border-outline-variant overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a business manager. Neutral expression, clean background, soft lighting. Wearing smart casual attire suitable for a modern retail environment. Clear and focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEGDKe9d9f0quLD0kMOh2edEJGHA3homo-VPg8UP6Jtq07SMhlTVqOuOH-FMfwln_B7s_pgvAFlJzJl7OifaRwgGzVKKBcsF4BxNg4xJkL2L4kw_1ITWQwPnYHKq5INkw-ZGG6Cf95Dk3l3QCyUUMbA4d_TxZvXaoUFsiC_IzFHcVRHjjGaKE_HASfSztLsYJxvMEwU62yckTbaKDe-7FAU9d_NCk-6DDYKmzfD7G-WbxVKOGw9Jjb"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-lg md:p-xl flex flex-col gap-lg max-w-7xl mx-auto w-full">
+<!-- Header & Filters -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Dashboard</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-xs">Ringkasan bisnis Bakso Ikan Sinar Bahari</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline-variant rounded-full text-body-md font-body-md text-on-surface bg-surface-container-lowest hover:bg-surface-container-low transition-colors active:bg-surface-container-highest">Hari Ini</button>
+<button class="px-md py-sm border border-primary rounded-full text-body-md font-body-md text-on-primary bg-primary hover:bg-surface-tint transition-colors">Minggu Ini</button>
+<button class="px-md py-sm border border-outline-variant rounded-full text-body-md font-body-md text-on-surface bg-surface-container-lowest hover:bg-surface-container-low transition-colors active:bg-surface-container-highest hidden sm:block">Bulan Ini</button>
+<button class="px-md py-sm border border-outline-variant rounded-full text-body-md font-body-md text-on-surface bg-surface-container-lowest hover:bg-surface-container-low transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span class="hidden sm:inline">Custom</span>
+</button>
+</div>
+</div>
+<!-- KPI Cards (Compact) -->
+<div class="grid grid-cols-2 md:grid-cols-5 gap-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-sm">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Omzet</span>
+<span class="text-display-price font-display-price text-on-surface">Rp 4.2M</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-sm">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Transaksi</span>
+<span class="text-display-price font-display-price text-on-surface">128</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-sm">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Produk Terjual</span>
+<span class="text-display-price font-display-price text-on-surface">450</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-sm">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Pengeluaran</span>
+<span class="text-display-price font-display-price text-error">Rp 850k</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-sm col-span-2 md:col-span-1 bg-surface-container-low">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Laba Bersih</span>
+<span class="text-display-price font-display-price text-primary">Rp 3.35M</span>
+</div>
+</div>
+<!-- Charts Area -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Main Chart -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-md">Penjualan 7 Hari Terakhir</h3>
+<div class="flex-1 min-h-[240px] border-b border-l border-outline-variant relative flex items-end justify-between px-md pt-xl pb-0">
+<!-- Mock Bar Chart -->
+<div class="w-1/12 bg-primary/20 hover:bg-primary transition-colors h-[40%] rounded-t-sm relative group"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-secondary px-2 py-1 rounded text-xs">Sen</div></div>
+<div class="w-1/12 bg-primary/40 hover:bg-primary transition-colors h-[60%] rounded-t-sm relative group"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-secondary px-2 py-1 rounded text-xs">Sel</div></div>
+<div class="w-1/12 bg-primary/60 hover:bg-primary transition-colors h-[50%] rounded-t-sm relative group"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-secondary px-2 py-1 rounded text-xs">Rab</div></div>
+<div class="w-1/12 bg-primary/80 hover:bg-primary transition-colors h-[80%] rounded-t-sm relative group"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-secondary px-2 py-1 rounded text-xs">Kam</div></div>
+<div class="w-1/12 bg-primary hover:bg-surface-tint transition-colors h-[100%] rounded-t-sm relative group"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-secondary px-2 py-1 rounded text-xs">Jum</div></div>
+<div class="w-1/12 bg-primary/70 hover:bg-primary transition-colors h-[75%] rounded-t-sm relative group"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-secondary px-2 py-1 rounded text-xs">Sab</div></div>
+<div class="w-1/12 bg-primary/90 hover:bg-primary transition-colors h-[90%] rounded-t-sm relative group"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-secondary px-2 py-1 rounded text-xs">Min</div></div>
+</div>
+</div>
+<!-- Top Products List -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-md">Produk Terlaris</h3>
+<ul class="flex-1 flex flex-col gap-sm">
+<li class="flex justify-between items-center py-sm border-b border-surface-variant last:border-0">
+<span class="text-body-md font-body-md text-on-surface">Bakso Jando</span>
+<span class="text-label-bold font-label-bold text-on-surface-variant bg-surface-variant px-2 py-1 rounded">120 porsi</span>
+</li>
+<li class="flex justify-between items-center py-sm border-b border-surface-variant last:border-0">
+<span class="text-body-md font-body-md text-on-surface">Bakso Mercon</span>
+<span class="text-label-bold font-label-bold text-on-surface-variant bg-surface-variant px-2 py-1 rounded">95 porsi</span>
+</li>
+<li class="flex justify-between items-center py-sm border-b border-surface-variant last:border-0">
+<span class="text-body-md font-body-md text-on-surface">Bakso Sedang</span>
+<span class="text-label-bold font-label-bold text-on-surface-variant bg-surface-variant px-2 py-1 rounded">88 porsi</span>
+</li>
+<li class="flex justify-between items-center py-sm border-b border-surface-variant last:border-0">
+<span class="text-body-md font-body-md text-on-surface">Bakso Ikan Hitam</span>
+<span class="text-label-bold font-label-bold text-on-surface-variant bg-surface-variant px-2 py-1 rounded">60 porsi</span>
+</li>
+<li class="flex justify-between items-center py-sm border-b border-surface-variant last:border-0">
+<span class="text-body-md font-body-md text-on-surface">Bakso Kecil</span>
+<span class="text-label-bold font-label-bold text-on-surface-variant bg-surface-variant px-2 py-1 rounded">50 porsi</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Section: Tables -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Recent Transactions -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md overflow-hidden flex flex-col">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-headline-md font-headline-md text-on-surface">Transaksi Terbaru</h3>
+<button class="text-primary text-label-bold font-label-bold hover:underline">Lihat Semua</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md font-label-md text-on-surface-variant uppercase">
+<th class="py-sm px-xs">ID</th>
+<th class="py-sm px-xs">Waktu</th>
+<th class="py-sm px-xs">Total</th>
+<th class="py-sm px-xs">Pembayaran</th>
+<th class="py-sm px-xs text-right">Status</th>
+</tr>
+</thead>
+<tbody class="text-body-md font-body-md text-on-surface">
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-xs font-mono-data">#TRX-001</td>
+<td class="py-sm px-xs">14:30</td>
+<td class="py-sm px-xs">Rp 45.000</td>
+<td class="py-sm px-xs">QRIS</td>
+<td class="py-sm px-xs text-right"><span class="bg-surface-variant text-primary px-2 py-1 rounded text-label-md font-label-md">Selesai</span></td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-xs font-mono-data">#TRX-002</td>
+<td class="py-sm px-xs">14:15</td>
+<td class="py-sm px-xs">Rp 120.000</td>
+<td class="py-sm px-xs">Tunai</td>
+<td class="py-sm px-xs text-right"><span class="bg-surface-variant text-primary px-2 py-1 rounded text-label-md font-label-md">Selesai</span></td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-xs font-mono-data">#TRX-003</td>
+<td class="py-sm px-xs">13:50</td>
+<td class="py-sm px-xs">Rp 30.000</td>
+<td class="py-sm px-xs">Debit</td>
+<td class="py-sm px-xs text-right"><span class="bg-surface-variant text-primary px-2 py-1 rounded text-label-md font-label-md">Selesai</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-xs font-mono-data">#TRX-004</td>
+<td class="py-sm px-xs">13:20</td>
+<td class="py-sm px-xs">Rp 85.000</td>
+<td class="py-sm px-xs">QRIS</td>
+<td class="py-sm px-xs text-right"><span class="bg-surface-variant text-primary px-2 py-1 rounded text-label-md font-label-md">Selesai</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Low Stock -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md overflow-hidden flex flex-col">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-headline-md font-headline-md text-on-surface">Stok Menipis</h3>
+<button class="text-primary text-label-bold font-label-bold hover:underline">Kelola Stok</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md font-label-md text-on-surface-variant uppercase">
+<th class="py-sm px-xs">Produk</th>
+<th class="py-sm px-xs text-right">Current</th>
+<th class="py-sm px-xs text-right">Min</th>
+<th class="py-sm px-xs text-center">Status</th>
+</tr>
+</thead>
+<tbody class="text-body-md font-body-md text-on-surface">
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-xs">Minyak Goreng</td>
+<td class="py-sm px-xs text-right text-error font-bold">2 L</td>
+<td class="py-sm px-xs text-right text-on-surface-variant">5 L</td>
+<td class="py-sm px-xs text-center"><span class="bg-error-container text-on-error-container px-2 py-1 rounded text-label-md font-label-md uppercase">Habis</span></td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-xs">Tahu Coklat</td>
+<td class="py-sm px-xs text-right text-tertiary">15 pcs</td>
+<td class="py-sm px-xs text-right text-on-surface-variant">30 pcs</td>
+<td class="py-sm px-xs text-center"><span class="bg-[#fef08a] text-[#854d0e] px-2 py-1 rounded text-label-md font-label-md uppercase">Menipis</span></td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-xs">Mie Kuning</td>
+<td class="py-sm px-xs text-right text-tertiary">1 kg</td>
+<td class="py-sm px-xs text-right text-on-surface-variant">2 kg</td>
+<td class="py-sm px-xs text-center"><span class="bg-[#fef08a] text-[#854d0e] px-2 py-1 rounded text-label-md font-label-md uppercase">Menipis</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-xs">Bakso Urat</td>
+<td class="py-sm px-xs text-right text-tertiary">40 pcs</td>
+<td class="py-sm px-xs text-right text-on-surface-variant">50 pcs</td>
+<td class="py-sm px-xs text-center"><span class="bg-[#fef08a] text-[#854d0e] px-2 py-1 rounded text-label-md font-label-md uppercase">Menipis</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

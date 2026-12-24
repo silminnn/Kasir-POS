@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tambah Produk - Bakso Ikan Sinar Bahari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#0039b5",
+                        "tertiary-container": "#595c5e",
+                        "on-tertiary-container": "#d2d4d6",
+                        "inverse-surface": "#213145",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary": "#414546",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed": "#191c1e",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001551",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-primary-container": "#cad3ff",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#dce1ff",
+                        "secondary-container": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#1d4ed8",
+                        "outline": "#747686",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b7c4ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary": "#565e74",
+                        "outline-variant": "#c4c5d7",
+                        "primary": "#0037b0",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-tint": "#2151da",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "mono-data": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "display-price": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "mono-data": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-price": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Modern Input Styling overrides */
+        .form-input {
+            height: 36px;
+            border-color: #CBD5E1;
+            transition: all 0.2s;
+        }
+        .form-input:focus {
+            border-color: #0037b0; /* primary */
+            box-shadow: 0 0 0 1px #0037b0;
+        }
+    </style>
+</head>
+<body class="flex bg-background h-screen overflow-hidden text-on-surface">
+<!-- SideNavBar -->
+<nav class="w-[240px] h-full fixed left-0 top-0 bg-inverse-surface border-r border-outline-variant flex flex-col py-md z-50 hidden md:flex">
+<!-- Brand -->
+<div class="px-md mb-xl flex items-center gap-sm">
+<img alt="Bakso Ikan Sinar Bahari Logo" class="w-8 h-8 rounded-full bg-white object-cover" data-alt="A clean, minimalist logo for a modern corporate retail application named 'Sinar Bahari', using simple geometric shapes in shades of deep blue and white, set against a pristine white background. High resolution, crisp lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ84EaFUzofI65JmaNZfZ_j5ZoOCdoV21hcjNqgZJwlNt3TqLrpcEaNoG1-DqZS3Gn_Sq0Legj8eLQTkp3JIznUDr2Q2K-YDawOmSfDUe-26rpKedQfDLxh78u8KrhL7IFx4b1GUbO2soXbvrU-HYnTpXIRAvzY18NzQmghmrVEv5guZ5UecvMM5HnHTwu7d3tUrGk2weQZYmqc0c_Y0UQ8-l9mUjN1APO5ct4azN6vOsJkl4Hrvnl"/>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary-fixed">Sinar Bahari</h1>
+<p class="text-label-md font-label-md text-tertiary-fixed-dim">Admin POS</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-xs overflow-y-auto px-xs">
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors rounded-DEFAULT mx-xs" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors rounded-DEFAULT mx-xs" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="text-label-md font-label-md">Kasir</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors rounded-DEFAULT mx-xs" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-md font-label-md">Riwayat Transaksi</span>
+</a>
+<a class="text-primary-fixed border-l-4 border-primary-fixed bg-on-primary-fixed-variant flex items-center gap-sm px-md py-sm scale-95 duration-150 mx-xs rounded-r-DEFAULT" href="#">
+<span class="material-symbols-outlined fill" data-icon="inventory_2" data-weight="fill">inventory_2</span>
+<span class="text-label-md font-label-md font-bold">Produk</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors rounded-DEFAULT mx-xs" href="#">
+<span class="material-symbols-outlined" data-icon="inventory">inventory</span>
+<span class="text-label-md font-label-md">Stok</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors rounded-DEFAULT mx-xs" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-label-md font-label-md">Pengeluaran</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors rounded-DEFAULT mx-xs" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="text-label-md font-label-md">Laporan</span>
+</a>
+</div>
+<!-- Footer Links -->
+<div class="mt-auto px-xs flex flex-col gap-xs pt-md border-t border-on-secondary-fixed-variant">
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors rounded-DEFAULT mx-xs" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="text-on-tertiary-container flex items-center gap-sm px-md py-sm hover:bg-on-secondary-fixed-variant hover:text-on-primary-fixed transition-colors rounded-DEFAULT mx-xs" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-[240px] w-full h-full">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant docked full-width top-0 sticky z-40 flex justify-between items-center h-[64px] px-lg">
+<div class="flex items-center gap-sm">
+<!-- Search could go here if search_bar: on_left, simplified for form view -->
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface">Tambah Produk Baru</h2>
+</div>
+<div class="flex items-center gap-md text-primary">
+<button class="hover:bg-surface-container-low transition-colors p-sm rounded-full focus:ring-2 focus:ring-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-container-low transition-colors p-sm rounded-full focus:ring-2 focus:ring-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover cursor-pointer hover:ring-2 ring-primary transition-all" data-alt="A professional headshot of a retail manager in a well-lit, modern corporate environment. Clean background, sharp focus, neutral lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlssB_E6ygAXFxDe-eaciNchcCV3i4YDPpNipkchrU2upCid75wTMw0ztVe51rqTnh6-r_AXRqaXHJcd0AtkUuLu95isQAwEhAWxsOlY8PQkxxpz_-gsJNJlbUjP-4YHqkm8D5qXoOHBVa6bpDuBFhjCNiF9S5OkASZscLk8y41NOayPAW78veHb1HpFglOq9-x7rtsLzGYpdqNtTqV-JGe-bEPTN8Pquw6Osy2iEgCLHOoGpYACIF"/>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 overflow-y-auto p-container-margin bg-[#F8FAFC]">
+<div class="max-w-5xl mx-auto">
+<!-- Back Link -->
+<a class="inline-flex items-center gap-xs text-secondary hover:text-primary transition-colors mb-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Kembali ke Daftar Produk
+                </a>
+<!-- Form Card -->
+<form class="bg-white rounded-lg border border-[#E2E8F0] p-lg shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-xl">
+<!-- Left Column: Image Upload -->
+<div class="md:col-span-4 flex flex-col gap-sm">
+<label class="text-label-bold font-label-bold text-on-surface">Foto Produk</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg bg-surface-bright flex flex-col items-center justify-center h-48 cursor-pointer hover:bg-surface-container-low hover:border-primary transition-all group">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-primary flex items-center justify-center mb-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">add_photo_alternate</span>
+</div>
+<span class="text-body-sm font-body-sm text-secondary group-hover:text-primary transition-colors">Klik untuk upload foto</span>
+<span class="text-[11px] text-tertiary-container mt-xs">PNG, JPG up to 5MB</span>
+<input accept="image/png, image/jpeg" class="hidden" type="file"/>
+</div>
+</div>
+<!-- Right Column: Form Fields -->
+<div class="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-lg">
+<!-- Nama Produk -->
+<div class="md:col-span-2">
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="nama_produk">Nama Produk <span class="text-error">*</span></label>
+<input class="w-full rounded-DEFAULT form-input text-body-md font-body-md placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary" id="nama_produk" name="nama_produk" placeholder="Misal: Bakso Urat Besar" required="" type="text"/>
+</div>
+<!-- Harga Jual -->
+<div>
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="harga_jual">Harga Jual (Rp) <span class="text-error">*</span></label>
+<input class="w-full rounded-DEFAULT form-input text-body-md font-body-md placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary text-right font-mono-data" id="harga_jual" name="harga_jual" placeholder="0" required="" type="number"/>
+</div>
+<!-- HPP -->
+<div>
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="hpp">HPP / Harga Modal (Rp)</label>
+<input class="w-full rounded-DEFAULT form-input text-body-md font-body-md placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary text-right font-mono-data" id="hpp" name="hpp" placeholder="0" type="number"/>
+</div>
+<!-- Stok Awal -->
+<div>
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="stok_awal">Stok Awal</label>
+<input class="w-full rounded-DEFAULT form-input text-body-md font-body-md placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary font-mono-data" id="stok_awal" name="stok_awal" placeholder="0" type="number"/>
+</div>
+<!-- Minimum Stok -->
+<div>
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="min_stok">Minimum Stok (Peringatan)</label>
+<input class="w-full rounded-DEFAULT form-input text-body-md font-body-md placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary font-mono-data" id="min_stok" name="min_stok" placeholder="10" type="number"/>
+</div>
+<!-- Status -->
+<div class="md:col-span-2 mt-sm">
+<label class="block text-label-bold font-label-bold text-on-surface mb-sm">Status Produk</label>
+<div class="flex items-center gap-md">
+<label class="flex items-center gap-sm cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary w-4 h-4" name="status" type="radio" value="active"/>
+<span class="text-body-md font-body-md">Active</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="text-primary focus:ring-primary w-4 h-4" name="status" type="radio" value="inactive"/>
+<span class="text-body-md font-body-md text-secondary">Inactive</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px bg-[#E2E8F0] my-xl w-full"></div>
+<!-- Actions -->
+<div class="flex justify-end gap-md">
+<button class="px-lg py-[8px] rounded-DEFAULT border border-outline text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-bold text-label-bold" type="button">
+                            Batal
+                        </button>
+<button class="px-lg py-[8px] rounded-DEFAULT bg-[#1D4ED8] text-white hover:bg-primary transition-colors font-label-bold text-label-bold shadow-sm flex items-center gap-xs" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                            Simpan
+                        </button>
+</div>
+</form>
+</div>
+</main>
+</div>
+</body></html>

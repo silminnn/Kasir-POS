@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pembayaran POS Sinar Bahari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#0039b5",
+                        "tertiary-container": "#595c5e",
+                        "on-tertiary-container": "#d2d4d6",
+                        "inverse-surface": "#213145",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary": "#414546",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed": "#191c1e",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001551",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-primary-container": "#cad3ff",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#dce1ff",
+                        "secondary-container": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#1d4ed8",
+                        "outline": "#747686",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b7c4ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary": "#565e74",
+                        "outline-variant": "#c4c5d7",
+                        "primary": "#0037b0",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-tint": "#2151da",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "mono-data": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "display-price": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "mono-data": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-price": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background antialiased h-screen w-screen overflow-hidden flex">
+<!-- Background POS UI (Blurred/Dimmed) -->
+<div class="fixed inset-0 z-0 flex pointer-events-none filter blur-sm opacity-50 bg-surface">
+<!-- Mock Sidebar -->
+<div class="w-[240px] h-full fixed left-0 top-0 border-r border-outline-variant bg-inverse-surface flex flex-col py-md hidden md:flex">
+<div class="px-md mb-xl">
+<h1 class="text-headline-md font-headline-md font-bold text-primary-fixed">Sinar Bahari</h1>
+<p class="text-label-md font-label-md text-tertiary-fixed-dim">Admin POS</p>
+</div>
+<nav class="flex-1 flex flex-col gap-sm px-md">
+<div class="text-on-tertiary-container flex items-center gap-sm px-md py-sm rounded"><span class="material-symbols-outlined">dashboard</span>Dashboard</div>
+<div class="text-primary-fixed border-l-4 border-primary-fixed bg-on-primary-fixed-variant flex items-center gap-sm px-md py-sm rounded-r"><span class="material-symbols-outlined">point_of_sale</span>Kasir</div>
+</nav>
+</div>
+<!-- Mock Main Content Area -->
+<div class="ml-[240px] flex-1 flex flex-col hidden md:flex w-[calc(100%-240px)]">
+<header class="h-[64px] border-b border-outline-variant bg-surface flex items-center px-lg justify-between">
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface">Bakso Ikan Sinar Bahari</h2>
+</header>
+<main class="flex-1 flex p-lg gap-lg">
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg"></div>
+<div class="w-[360px] bg-surface-container-lowest border border-outline-variant rounded-lg"></div>
+</main>
+</div>
+</div>
+<!-- Modal Overlay Backdrop -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1c30]/40 backdrop-blur-sm p-4">
+<!-- Payment Modal Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-lg w-full max-w-lg border border-outline-variant overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
+<!-- Modal Header -->
+<div class="px-lg py-md border-b border-outline-variant bg-surface flex justify-between items-center">
+<h2 class="text-headline-lg font-headline-lg text-on-surface m-0">Pembayaran</h2>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors rounded-full p-1 hover:bg-surface-variant">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-lg flex flex-col gap-xl">
+<!-- Total Amount -->
+<div class="flex flex-col items-center justify-center p-md bg-surface-container-low rounded-lg border border-surface-variant">
+<span class="text-body-md font-body-md text-on-surface-variant mb-xs">Total Tagihan</span>
+<span class="text-display-price font-display-price text-primary">Rp 61.600</span>
+</div>
+<!-- Payment Methods -->
+<div>
+<h3 class="text-label-bold font-label-bold text-on-surface-variant mb-sm uppercase tracking-wider">Metode Pembayaran</h3>
+<div class="grid grid-cols-3 gap-sm">
+<button class="flex flex-col items-center justify-center p-sm border-2 border-primary bg-surface-container-low text-primary rounded-lg gap-xs transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[28px]">payments</span>
+<span class="text-label-md font-label-md font-semibold">Tunai</span>
+</button>
+<button class="flex flex-col items-center justify-center p-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg gap-xs transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[28px]">qr_code_scanner</span>
+<span class="text-label-md font-label-md">QRIS</span>
+</button>
+<button class="flex flex-col items-center justify-center p-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg gap-xs transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[28px]">account_balance</span>
+<span class="text-label-md font-label-md">Transfer</span>
+</button>
+</div>
+</div>
+<!-- Cash Input Area (Active for Tunai) -->
+<div class="flex flex-col gap-md">
+<div>
+<label class="block text-label-bold font-label-bold text-on-surface mb-xs" for="uang-diterima">Uang Diterima</label>
+<div class="relative">
+<span class="absolute left-sm top-1/2 -translate-y-1/2 text-body-lg font-body-lg text-on-surface-variant">Rp</span>
+<input class="w-full pl-[40px] pr-sm py-sm h-[44px] text-body-lg font-body-lg border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none text-right font-mono-data bg-surface-container-lowest text-on-surface" id="uang-diterima" type="text" value="100.000"/>
+</div>
+</div>
+<!-- Quick Amount Buttons -->
+<div class="grid grid-cols-4 gap-xs">
+<button class="px-2 py-1 text-label-md font-label-md border border-outline-variant rounded bg-surface text-on-surface hover:bg-surface-variant transition-colors">Rp 65.000</button>
+<button class="px-2 py-1 text-label-md font-label-md border border-outline-variant rounded bg-surface text-on-surface hover:bg-surface-variant transition-colors">Rp 70.000</button>
+<button class="px-2 py-1 text-label-md font-label-md border border-outline-variant rounded bg-surface-container-low border-primary/30 text-primary hover:bg-surface-variant transition-colors font-semibold">Rp 100.000</button>
+<button class="px-2 py-1 text-label-md font-label-md border border-outline-variant rounded bg-surface text-on-surface hover:bg-surface-variant transition-colors">Pas</button>
+</div>
+<!-- Change (Kembalian) -->
+<div class="flex justify-between items-center py-sm border-t border-dashed border-outline-variant mt-sm">
+<span class="text-body-lg font-body-lg text-on-surface-variant">Kembalian</span>
+<span class="text-headline-md font-headline-md font-mono-data text-on-surface">Rp 38.400</span>
+</div>
+</div>
+</div>
+<!-- Modal Actions -->
+<div class="px-lg py-md border-t border-outline-variant bg-surface flex justify-end gap-md">
+<button class="px-lg py-sm text-label-bold font-label-bold text-on-surface border border-outline-variant rounded hover:bg-surface-variant transition-colors">
+                    Batal
+                </button>
+<button class="px-lg py-sm text-label-bold font-label-bold text-on-primary bg-primary-container rounded hover:bg-primary transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                    Selesaikan Transaksi
+                </button>
+</div>
+</div>
+</div>
+</body></html>
